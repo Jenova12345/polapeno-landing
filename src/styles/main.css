@@ -924,6 +924,15 @@ h3 {
   font-size: var(--fs-small);
 }
 
+/* textový odkaz na celý ceník, ne tlačítko (nesoupeří s „Vyzkoušet zdarma“) */
+.cenik-odkaz {
+  margin-top: 0.75rem;
+}
+
+.cenik-odkaz a {
+  color: inherit;
+}
+
 @media (min-width: 900px) {
   .tarify {
     grid-template-columns: 1fr 1.3fr 1fr;
@@ -1208,6 +1217,7 @@ h3 {
   }
 
   .tarif a,
+  .cenik-odkaz a,
   .footer-links a,
   .cookie-odkaz,
   .cookie-kategorie label {

@@ -3,6 +3,8 @@ export const SITE_TAGLINE = 'telefonní asistent pro autoservisy';
 export const SITE_URL = 'https://polapeno.cz';
 export const PORTAL_START_URL = 'https://app.polapeno.cz/start';
 export const PORTAL_LOGIN_URL = 'https://app.polapeno.cz/login';
+// celý ceník v portálu (přímo, ne přes přesměrování /cenik)
+export const PORTAL_PRICING_URL = 'https://app.polapeno.cz/cenik';
 export const CONTACT_EMAIL = 'info@polapeno.cz';
 // záznam souhlasu s cookies (portál ho povoluje jen z https://polapeno.cz)
 export const CONSENT_API_URL = 'https://app.polapeno.cz/api/consent';
@@ -18,6 +20,9 @@ export const PRICE_PROFI = 1490;
 export const META_DESCRIPTION = `Telefonní asistent pro autoservisy. Když nemůžete zvednout, vezme hovor za vás a zapíše poptávku. Číslo si necháte, tarif od ${PRICE_START} Kč měsíčně bez závazku.`;
 export const CTA_PRIMARY = 'Zavolejte si asistenta';
 export const CTA_SECONDARY = 'Vyzkoušet zdarma';
+// textové odkazy na celý ceník: pod tarify a v patičce
+export const PRICING_LINK = 'Celý ceník a srovnání tarifů';
+export const PRICING_LINK_FOOTER = 'Ceník';
 export const CALLS_START = 60;
 export const CALLS_PROFI = 200;
 export const PRICE_EXTRA_START = 9;

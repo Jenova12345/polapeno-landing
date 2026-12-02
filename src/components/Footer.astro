@@ -1,5 +1,13 @@
 ---
-import { SITE_NAME, PORTAL_START_URL, CONTACT_EMAIL, CTA_SECONDARY, LEGAL_PAGES } from '../config.mjs';
+import {
+	SITE_NAME,
+	PORTAL_START_URL,
+	PORTAL_PRICING_URL,
+	CONTACT_EMAIL,
+	CTA_SECONDARY,
+	PRICING_LINK_FOOTER,
+	LEGAL_PAGES,
+} from '../config.mjs';
 ---
 
 <footer class="footer">
@@ -7,6 +15,7 @@ import { SITE_NAME, PORTAL_START_URL, CONTACT_EMAIL, CTA_SECONDARY, LEGAL_PAGES 
 	<ul class="footer-links">
 		<li><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></li>
 		<li><a href={PORTAL_START_URL} data-atribuce>{CTA_SECONDARY}</a></li>
+		<li><a href={PORTAL_PRICING_URL} data-atribuce data-bez-leadu>{PRICING_LINK_FOOTER}</a></li>
 	</ul>
 	<ul class="footer-links footer-legal">
 		{LEGAL_PAGES.map(({ path, label }) => <li><a href={path}>{label}</a></li>)}
