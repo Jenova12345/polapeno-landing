@@ -344,7 +344,8 @@
   }
 
   // --- Lead při kliknutí na „Vyzkoušet zdarma“ ---
-  // Všechny odkazy s data-atribuce vedou na /start. Lead jen s m = 1.
+  // Lead jen u odkazů na /start (data-atribuce bez data-bez-leadu, odkaz
+  // na ceník dostane UTM, ale není to registrace) a jen s m = 1.
   // Stránka odchází na jinou doménu a požadavek Pixelu by se zrušil, proto
   // se přechod o chvíli odloží: dokud se nenačte fbevents.js, Lead čeká
   // ve frontě fbq. Nejdéle LEAD_MAX_MS, pak se odejde i bez něj.
@@ -366,8 +367,10 @@
     })();
   }
 
+  var LEAD_ODKAZ = 'a[data-atribuce]:not([data-bez-leadu])';
+
   document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[data-atribuce]');
+    var a = e.target.closest && e.target.closest(LEAD_ODKAZ);
     if (!a || !souhlas || souhlas.m !== 1 || !pixelBezi) return;
     var novyPanel = e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target === '_blank';
     if (odchazi) {
@@ -385,7 +388,7 @@
   // prostřední tlačítko nespouští click, jen auxclick
   document.addEventListener('auxclick', function (e) {
     if (e.button !== 1) return;
-    var a = e.target.closest && e.target.closest('a[data-atribuce]');
+    var a = e.target.closest && e.target.closest(LEAD_ODKAZ);
     if (a && souhlas && souhlas.m === 1 && pixelBezi) window.fbq('track', 'Lead');
   });
 
