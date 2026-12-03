@@ -32,6 +32,13 @@ export const PRICE_QUARTERLY_PROFI = 3990;
 export const PRICE_YEARLY_START = 5900;
 export const PRICE_YEARLY_PROFI = 14900;
 export const TRIAL_MINUTES = 5;
+// zkoušku je potřeba provolat do 24 hodin od spuštění (podmínka z portálového ceníku)
+export const TRIAL_HOURS = 24;
+// \u00a0 = nezlomitelná mezera mezi číslem a jednotkou
+export const TRIAL_TEXT = `${TRIAL_MINUTES}\u00a0minut volání zdarma během ${TRIAL_HOURS}\u00a0hodin.`;
+// pod hlavním CTA v heru (a v og:image)
+// „Bez“ nezlomitelně se „zadání“, ať na mobilu nezůstane samo na konci řádku
+export const TRIAL_NOTE = `${TRIAL_TEXT} Bez\u00a0zadání karty.`;
 
 // Video reference v heru (na mobilu blok pod herem). false = video se nezobrazí.
 export const VIDEO_REFERENCE = true;

@@ -6,7 +6,7 @@ import {
 	DEMO_TEXT,
 	PORTAL_START_URL,
 	CTA_SECONDARY,
-	TRIAL_MINUTES,
+	TRIAL_NOTE,
 	VIDEO_REFERENCE,
 	VIDEO_REFERENCE_CAPTION,
 	VIDEO_REFERENCE_SOUND,
@@ -32,7 +32,7 @@ const [demoPred, demoZa = ''] = DEMO_TEXT.split('{cislo}');
 			<a class="btn btn--primary" href={PORTAL_START_URL} data-atribuce>{CTA_SECONDARY}</a>
 		</div>
 
-		<p class="note">{TRIAL_MINUTES} minut volání zdarma. Bez zadání karty.</p>
+		<p class="note">{TRIAL_NOTE}</p>
 
 		{/* demo číslo jako druhá, méně výrazná akce pod hlavním CTA */}
 		{DEMO_READY && (
