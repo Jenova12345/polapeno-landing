@@ -918,9 +918,14 @@ h3 {
   color: var(--paper);
 }
 
+/* slevy za delší platbu: samostatná věta běžnou velikostí, ne drobné písmo */
+.cenik-platby {
+  margin-top: 0.75rem;
+}
+
 .cenik-note {
   max-width: 62ch;
-  margin-top: 1.5rem;
+  margin-top: 0.75rem;
   font-size: var(--fs-small);
 }
 
