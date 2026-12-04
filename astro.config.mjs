@@ -1,7 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import { writeFile } from 'node:fs/promises';
-import { SITE_URL, PORTAL_START_URL, LEGAL_PAGES, PORTAL_REDIRECTS, CAMPAIGN_REDIRECTS } from './src/config.mjs';
+import { SITE_URL, PORTAL_START_URL, LEGAL_PAGES, PORTAL_REDIRECTS, CAMPAIGN_REDIRECTS, REFERRAL_REDIRECTS } from './src/config.mjs';
 import { kanonickaUrl } from './src/lib/kanonicka.mjs';
 
 // Netlify _redirects z configu: právní dokumenty vedou na stejnou cestu v portálu.
@@ -16,6 +16,8 @@ const redirects = {
 			PORTAL_REDIRECTS.forEach(({ path, to }) => radky.push(`${path} ${to} 301`));
 			// krátké odkazy pro kampaně: 302, cíl se může měnit
 			CAMPAIGN_REDIRECTS.forEach(({ path, to }) => radky.push(`${path} ${to} 302`));
+			// odkaz z programu doporučení (/k/KÓD), v tomto pořadí: 302
+			REFERRAL_REDIRECTS.forEach(({ path, to }) => radky.push(`${path} ${to} 302`));
 			await writeFile(new URL('_redirects', dir), radky.join('\n') + '\n');
 		},
 	},

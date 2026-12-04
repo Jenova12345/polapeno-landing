@@ -72,3 +72,13 @@ export const CAMPAIGN_REDIRECTS = [
 	{ path: '/ig', to: '/?utm_source=instagram&utm_medium=organic&utm_campaign=profil' },
 	{ path: '/facebook', to: '/?utm_source=facebook&utm_medium=organic&utm_campaign=profil' },
 ];
+
+// Odkaz z programu doporučení (polapeno.cz/k/KÓD): kód jde do průvodce v portálu,
+// který ho předvyplní a hned odstraní z adresy (kód může být jméno majitele).
+// 302: cíl se může měnit. :kod je jeden úsek cesty (Netlify placeholder).
+// Cokoli jiného pod /k/ (víc úseků, prázdný kód) jde do průvodce bez kódu:
+// jinak by se ukázala stránka 404 s Meta Pixelem a adresa s kódem by odešla Metě.
+export const REFERRAL_REDIRECTS = [
+	{ path: '/k/:kod', to: `${PORTAL_START_URL}?kod=:kod` },
+	{ path: '/k/*', to: PORTAL_START_URL },
+];
