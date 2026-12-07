@@ -79,6 +79,8 @@ export const CAMPAIGN_REDIRECTS = [
 // Cokoli jiného pod /k/ (víc úseků, prázdný kód) jde do průvodce bez kódu:
 // jinak by se ukázala stránka 404 s Meta Pixelem a adresa s kódem by odešla Metě.
 export const REFERRAL_REDIRECTS = [
-	{ path: '/k/:kod', to: `${PORTAL_START_URL}?kod=:kod` },
+	// Pevné utm_source a utm_medium jsou v adrese první: kdyby někdo podstrčil
+	// vlastní hodnoty přes „&“ v kódu, první výskyt parametru zůstane náš.
+	{ path: '/k/:kod', to: `${PORTAL_START_URL}?utm_source=doporuceni&utm_medium=kod&kod=:kod&utm_campaign=:kod` },
 	{ path: '/k/*', to: PORTAL_START_URL },
 ];
