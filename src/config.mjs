@@ -8,6 +8,10 @@ export const PORTAL_PRICING_URL = 'https://app.polapeno.cz/cenik';
 export const CONTACT_EMAIL = 'info@polapeno.cz';
 // záznam souhlasu s cookies (portál ho povoluje jen z https://polapeno.cz)
 export const CONSENT_API_URL = 'https://app.polapeno.cz/api/consent';
+// počítání návštěv bez cookies (portál, migrace 141): ostrý web posílá na
+// produkci, náhledy na Netlify a lokální vývoj na staging
+export const VISIT_API_URL = 'https://app.polapeno.cz/api/landing/v';
+export const VISIT_API_URL_TEST = 'https://staging.polapeno.cz/api/landing/v';
 // Meta Pixel, načte se jen s marketingovým souhlasem; prázdné = vypnuto
 export const META_PIXEL_ID = '2840626756307794';
 export const DEMO_READY = true;

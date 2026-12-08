@@ -36,7 +36,7 @@ const [demoPred, demoZa = ''] = DEMO_TEXT.split('{cislo}');
 
 		{/* demo číslo jako druhá, méně výrazná akce pod hlavním CTA */}
 		{DEMO_READY && (
-			<p class="hero-demo">{demoPred}<a class="hero-demo-cislo" href={demoTel}>{demoCislo}</a>{demoZa}</p>
+			<p class="hero-demo">{demoPred}<a class="hero-demo-cislo" href={demoTel} data-demo>{demoCislo}</a>{demoZa}</p>
 		)}
 	</div>
 

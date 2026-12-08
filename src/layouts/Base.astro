@@ -3,7 +3,7 @@ import '../styles/main.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import CookieLista from '../components/CookieLista.astro';
-import { SITE_NAME, SITE_TAGLINE, SITE_URL, META_DESCRIPTION, META_PIXEL_ID, CONSENT_API_URL, VIDEO_REFERENCE } from '../config.mjs';
+import { SITE_NAME, SITE_TAGLINE, SITE_URL, META_DESCRIPTION, META_PIXEL_ID, CONSENT_API_URL, VISIT_API_URL, VISIT_API_URL_TEST, VIDEO_REFERENCE } from '../config.mjs';
 import { kanonickaUrl } from '../lib/kanonicka.mjs';
 
 interface Props {
@@ -45,7 +45,7 @@ const description = META_DESCRIPTION;
 		{VIDEO_REFERENCE && Astro.url.pathname === '/' && <link rel="preload" as="image" href="/video/ander-poster.webp" type="image/webp" fetchpriority="high" />}
 		<script src="/main.js" defer></script>
 	</head>
-	<body data-pixel={META_PIXEL_ID} data-consent-api={CONSENT_API_URL}>
+	<body data-pixel={META_PIXEL_ID} data-consent-api={CONSENT_API_URL} data-visit-api={VISIT_API_URL} data-visit-api-test={VISIT_API_URL_TEST} data-stranka={Astro.url.pathname.replace(/\.html$/, '').replace(/(.)\/$/, '$1')}>
 		<Nav />
 		<main>
 			<slot />

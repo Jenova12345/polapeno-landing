@@ -460,4 +460,72 @@
       prepinacM.focus();
     });
   });
+  // --- Počítání návštěv bez cookies ---
+  // Jedna zpráva portálu za zobrazení stránky (až když je stránka aspoň
+  // 2 s vidět, ne v pozadí ani při předběžném načtení) a za klik na
+  // Vyzkoušet nebo na demo číslo. Zpráva jde bez cookies (credentials: omit)
+  // a do zařízení se nic neukládá. Přečte se jen pp_interni: naše vlastní
+  // zařízení nic neposílá. Portál z toho dělá jen denní počty podle stránky
+  // a reklamy (IP adresu neukládá, jen její otisk do limitu proti robotům)
+  // a odfiltruje roboty.
+  // Tvar zprávy hlídá portál (lib/analytics/landing.ts, BODY): pole navíc
+  // portál zahodí, nová pole proto nejdřív přidat tam. Novou stránku taky
+  // (LANDING_PAGES), jinak se počítá jako „(jiná)“.
+  // Portál pozná landing podle hlavičky Origin. Referrer-Policy no-referrer
+  // nebo same-origin by ji změnila na „null“ a počítání by tiše přestalo.
+  var NAVSTEVY_API = OSTRA
+    ? document.body.getAttribute('data-visit-api') || ''
+    : /--polapeno\.netlify\.app$/.test(location.hostname) || location.hostname === 'localhost'
+      ? document.body.getAttribute('data-visit-api-test') || ''
+      : '';
+  var STRANKA = document.body.getAttribute('data-stranka') || lp;
+
+  function posliNavstevu(udalost) {
+    if (!NAVSTEVY_API || !window.fetch || jeNaseZarizeni()) return;
+    var data = { e: udalost, page: STRANKA };
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function (klic) {
+      if (zdroj[klic]) data[klic] = zdroj[klic];
+    });
+    if (ref) data.ref = ref;
+    if (zdroj.fbclid) data.fb = true;
+    try {
+      fetch(NAVSTEVY_API, {
+        method: 'POST',
+        body: JSON.stringify(data),
+        headers: { 'Content-Type': 'text/plain' },
+        credentials: 'omit',
+        mode: 'no-cors',
+        keepalive: true,
+      }).catch(function () {});
+    } catch (e) {}
+  }
+
+  var navstevaOdeslana = false;
+  var navstevaCasovac = null;
+  function hlidejZobrazeni() {
+    if (navstevaOdeslana) return;
+    if (document.visibilityState !== 'visible' || document.prerendering) {
+      clearTimeout(navstevaCasovac);
+      navstevaCasovac = null;
+      return;
+    }
+    if (navstevaCasovac) return;
+    navstevaCasovac = setTimeout(function () {
+      navstevaCasovac = null;
+      if (navstevaOdeslana || document.visibilityState !== 'visible') return;
+      navstevaOdeslana = true;
+      posliNavstevu('view');
+    }, 2000);
+  }
+  document.addEventListener('visibilitychange', hlidejZobrazeni);
+  document.addEventListener('prerenderingchange', hlidejZobrazeni);
+  hlidejZobrazeni();
+
+  // Vyzkoušet = odkaz do průvodce (ne ceník, stejně jako Lead pro Metu);
+  // demo = odkaz s data-demo (Hero)
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest) return;
+    if (e.target.closest(LEAD_ODKAZ)) posliNavstevu('start');
+    else if (e.target.closest('a[data-demo]')) posliNavstevu('demo');
+  }, true);
 })();
