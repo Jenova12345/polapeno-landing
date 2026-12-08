@@ -409,58 +409,9 @@
     odesli(souhlas, 0);
   }
 
-  var lista = document.getElementById('cookie-lista');
-  if (!lista) return;
-  var zakladni = lista.querySelector('.cookie-akce--lista');
-  var nastaveni = lista.querySelector('.cookie-nastaveni');
-  var prepinacM = lista.querySelector('input[name="m"]');
-
-  // Lišta je fixní dole. Dokud je vidět, dostane stránka dole stejně
-  // vysoký okraj, aby lišta nezakrývala konec obsahu (patičku).
-  function vyskaListy() {
-    document.documentElement.style.setProperty('--cookie-lista', lista.hidden ? '0px' : lista.offsetHeight + 'px');
-  }
-
-  // rezim: 'lista' (tři tlačítka), 'nastaveni' (kategorie) nebo false (skrýt)
-  function ukazListu(rezim) {
-    var kategorie = rezim === 'nastaveni';
-    lista.hidden = !rezim;
-    zakladni.hidden = kategorie;
-    nastaveni.hidden = !kategorie;
-    lista.classList.toggle('cookie-lista--nastaveni', kategorie);
-    if (kategorie) {
-      prepinacM.checked = !!(souhlas && souhlas.m);
-    }
-    vyskaListy();
-  }
-  window.addEventListener('resize', vyskaListy);
-
-  if (!souhlas) ukazListu('lista');
-
-  lista.addEventListener('click', function (e) {
-    var tlacitko = e.target.closest('[data-consent]');
-    if (!tlacitko) return;
-    var akce = tlacitko.getAttribute('data-consent');
-    if (akce === 'nastavit') {
-      ukazListu('nastaveni');
-      prepinacM.focus();
-      return;
-    }
-    // analytické cookies nepoužíváme, a je vždy 0
-    if (akce === 'vse') ulozVolbu(0, 1);
-    else if (akce === 'nic') ulozVolbu(0, 0);
-    else ulozVolbu(0, prepinacM.checked ? 1 : 0);
-    ukazListu(false);
-  });
-
-  document.querySelectorAll('[data-cookie-nastaveni]').forEach(function (a) {
-    a.addEventListener('click', function (e) {
-      e.preventDefault();
-      ukazListu('nastaveni');
-      prepinacM.focus();
-    });
-  });
   // --- Počítání návštěv bez cookies ---
+  // Před kódem cookie lišty: ten na stránce bez lišty končí (if (!lista)
+  // return), počítání tam musí běžet taky.
   // Jedna zpráva portálu za zobrazení stránky (až když je stránka aspoň
   // 2 s vidět, ne v pozadí ani při předběžném načtení) a za klik na
   // Vyzkoušet nebo na demo číslo. Zpráva jde bez cookies (credentials: omit)
@@ -528,4 +479,56 @@
     if (e.target.closest(LEAD_ODKAZ)) posliNavstevu('start');
     else if (e.target.closest('a[data-demo]')) posliNavstevu('demo');
   }, true);
+
+  var lista = document.getElementById('cookie-lista');
+  if (!lista) return;
+  var zakladni = lista.querySelector('.cookie-akce--lista');
+  var nastaveni = lista.querySelector('.cookie-nastaveni');
+  var prepinacM = lista.querySelector('input[name="m"]');
+
+  // Lišta je fixní dole. Dokud je vidět, dostane stránka dole stejně
+  // vysoký okraj, aby lišta nezakrývala konec obsahu (patičku).
+  function vyskaListy() {
+    document.documentElement.style.setProperty('--cookie-lista', lista.hidden ? '0px' : lista.offsetHeight + 'px');
+  }
+
+  // rezim: 'lista' (tři tlačítka), 'nastaveni' (kategorie) nebo false (skrýt)
+  function ukazListu(rezim) {
+    var kategorie = rezim === 'nastaveni';
+    lista.hidden = !rezim;
+    zakladni.hidden = kategorie;
+    nastaveni.hidden = !kategorie;
+    lista.classList.toggle('cookie-lista--nastaveni', kategorie);
+    if (kategorie) {
+      prepinacM.checked = !!(souhlas && souhlas.m);
+    }
+    vyskaListy();
+  }
+  window.addEventListener('resize', vyskaListy);
+
+  if (!souhlas) ukazListu('lista');
+
+  lista.addEventListener('click', function (e) {
+    var tlacitko = e.target.closest('[data-consent]');
+    if (!tlacitko) return;
+    var akce = tlacitko.getAttribute('data-consent');
+    if (akce === 'nastavit') {
+      ukazListu('nastaveni');
+      prepinacM.focus();
+      return;
+    }
+    // analytické cookies nepoužíváme, a je vždy 0
+    if (akce === 'vse') ulozVolbu(0, 1);
+    else if (akce === 'nic') ulozVolbu(0, 0);
+    else ulozVolbu(0, prepinacM.checked ? 1 : 0);
+    ukazListu(false);
+  });
+
+  document.querySelectorAll('[data-cookie-nastaveni]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      ukazListu('nastaveni');
+      prepinacM.focus();
+    });
+  });
 })();
